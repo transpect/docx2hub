@@ -127,13 +127,13 @@
                                                     /o:OLEObject[
                                                       @Type eq 'Embed' 
                                                       and 
-                                                      starts-with(@ProgID, 'Equation')]"/>
+                                                      (starts-with(@ProgID, 'Equation') or @ProgID eq 'DSEquations')]"/>
       <p:viewport match="/w:root/*[name() = ('w:document', 
                                              'w:footnotes', 
                                              'w:endnotes', 
                                              'w:comments')]//*[name() = ('w:object',
                                                                          'w:pict')][o:OLEObject[    @Type eq 'Embed' 
-                                                                                                and starts-with(@ProgID, 'Equation')]]"
+                                                                                                and (starts-with(@ProgID, 'Equation') or @ProgID eq 'DSEquations')]]"
                   name="mathtype2mml-viewport">
         <p:variable name="rel-wmf-id" select="*/v:shape/v:imagedata/@r:id"
           xmlns:v="urn:schemas-microsoft-com:vml"/>
@@ -378,7 +378,7 @@
             </p:choose>
 
             <p:identity name="chosen-mml"/>
-            <p:insert match="o:OLEObject[@Type eq 'Embed' and starts-with(@ProgID, 'Equation')]" position="after">
+            <p:insert match="o:OLEObject[@Type eq 'Embed' and (starts-with(@ProgID, 'Equation') or @ProgID eq 'DSEquations')]" position="after">
               <p:input port="source">
                 <p:pipe port="current" step="mathtype2mml-viewport"/>
               </p:input>
@@ -387,7 +387,7 @@
               </p:input>
             </p:insert>
             
-            <p:delete match="o:OLEObject[@Type eq 'Embed' and starts-with(@ProgID, 'Equation')]"/>
+            <p:delete match="o:OLEObject[@Type eq 'Embed' and (starts-with(@ProgID, 'Equation') or @ProgID eq 'DSEquations')]"/>
             
             <p:add-attribute match="*/mml:math" attribute-name="docx2hub:rel-ole-id">
               <p:with-option name="attribute-value" select="$rel-ole-id"/>
